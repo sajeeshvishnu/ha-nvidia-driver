@@ -1,0 +1,32 @@
+name: NVIDIA Driver
+version: "0.2.0"
+slug: nvidia_driver
+description: Driver 580 for older NVIDIA cards (Maxwell, Pascal, Volta)
+url: https://github.com/sajeeshvishnu/ha-nvidia-driver
+arch:
+  - amd64
+stage: experimental
+startup: system
+# Off at boot until the user has seen it work once
+boot: manual
+# Rights: all devices, loading a kernel driver, making the device files of the card
+full_access: true
+kernel_modules: true
+privileged:
+  - SYS_ADMIN
+  - MKNOD
+apparmor: false
+# The NVIDIA libraries go to /media/nvidia, where other apps can use them
+map:
+  - media:rw
+# These apps are restarted when the driver gets ready after them, so they find the card
+options:
+  restart_apps: []
+schema:
+  restart_apps:
+    - str
+hassio_api: true
+hassio_role: manager
+# The built driver is big and can be built again
+backup_exclude:
+  - modules/*
